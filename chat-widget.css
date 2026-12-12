@@ -20,3 +20,6 @@
 .bc-contact-choices{display:flex;gap:9px;align-self:flex-start;margin:0 0 4px 2px}
 .bc-contact-choices a{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border:1px solid #b48a68;border-radius:20px;color:#f1dfce;background:#29231f;text-decoration:none;font-size:12px;font-weight:600}
 .bc-contact-choices a:hover{background:#b48a68;color:#17110d}
+
+/* Keep the composer readable on touch devices without blocking pinch-to-zoom. */
+@media (max-width:480px), (pointer:coarse){#beer-chat-panel .bc-compose input{font-size:16px}}

@@ -59,7 +59,8 @@
  const add=(text,who='bot')=>{const el=document.createElement('div');el.className='bc-msg '+who;if(who==='bot')renderBot(el,text);else el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el};
  const open=(focusInput=true)=>{panel.classList.add('is-open');launcher.setAttribute('aria-expanded','true');if(focusInput)input.focus()};
  const close=()=>{panel.classList.remove('is-open');launcher.setAttribute('aria-expanded','false')};
- launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open());
+ // On touchscreens, show the chat without summoning the keyboard or zooming the page.
+ launcher.addEventListener('click',()=>panel.classList.contains('is-open')?close():open(!window.matchMedia('(max-width: 480px), (pointer: coarse)').matches));
  panel.querySelector('.bc-close').addEventListener('click',close);
  function showContactChoices(){
   const choices=document.createElement('div');choices.className='bc-contact-choices';
