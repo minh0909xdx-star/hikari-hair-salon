@@ -214,7 +214,7 @@
         drafts.clear();
         notice.textContent = 'Cảm ơn bạn! Đánh giá đã gửi và đang chờ Beer duyệt.';
       } catch (error) {
-        notice.textContent = error.message || UNAVAILABLE;
+        notice.textContent = ((window.BeerhairLocale?.language || 'vi') === 'vi' ? error.message : null) || UNAVAILABLE;
       } finally {
         pending = false;
         button.disabled = false;

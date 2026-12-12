@@ -109,19 +109,20 @@
   history.push({role:'user',content:value});
   const sizeReply=['auto','vi'].includes(languagePicker.value)?getSizeReply(value):'';
   if(sizeReply){add(sizeReply);history.push({role:'assistant',content:sizeReply});return;}
-  if(!API_URL){add('Trợ lý AI đang chờ cấu hình máy chủ. Bạn có thể đặt lịch tại https://salonso.net/hikari-salon hoặc liên hệ Zalo 0397884473 nhé.');return;}
+  if(!API_URL){add('Mình chưa kết nối được lúc này. Bạn liên hệ nhân viên Hikari qua Zalo 0397884473 nhé.');return;}
   const pending=add('AnhBeer Hair đang xem thông tin…');
   try{
    const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:value,history:history.slice(0,-1),language:languagePicker.value,currency:currencyPicker.value})});
    const data=await response.json();pending.remove();
    if(!response.ok||!data.reply)throw new Error(data.error||'Request failed');
-   add(data.reply);history.push({role:'assistant',content:data.reply});
+   add(data.reply).setAttribute('data-beer-ai-origin','');history.push({role:'assistant',content:data.reply});
   }catch(e){pending.remove();add('Mình chưa kết nối được lúc này. Bạn liên hệ nhân viên Hikari qua Zalo 0397884473 nhé.');}
  }
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
- panel.querySelectorAll('.bc-quick button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.textContent.trim()==='Đặt lịch'){openBooking();return;}
-  if(b.textContent.trim()==='Gặp nhân viên'){
+ panel.querySelectorAll('.bc-quick button').forEach(b=>{
+  const command=b.textContent.trim();b.addEventListener('click',()=>{
+  if(command==='Đặt lịch'){openBooking();return;}
+  if(command==='Gặp nhân viên'){
    add('Bạn muốn liên hệ Hikari qua kênh nào?','bot');
    const choices=document.createElement('div');choices.className='bc-contact-choices';
    const fb=document.createElement('a');fb.href='https://www.facebook.com/anhbeerisme.12';fb.target='_blank';fb.rel='noopener noreferrer';fb.textContent='Facebook';
@@ -129,6 +130,6 @@
    choices.append(fb,zalo);messages.append(choices);messages.scrollTop=messages.scrollHeight;
    return;
   }
-  send(b.textContent);
- }));
+  send(command);
+ });});
 })();

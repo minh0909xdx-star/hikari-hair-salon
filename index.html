@@ -177,7 +177,7 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 @media(max-width:480px){.bc-preferences select{font-size:16px;min-height:32px}.bc-preferences label{font-size:9px}}
 </style>
 <link rel="stylesheet" href="./chat-booking.css?v=20261208">\n<link rel="stylesheet" href="./beerhair-reviews.css?v=20261208">
-<script defer src="./beerhair-reviews.js?v=20261208"></script>
+<script defer src="./beerhair-reviews.js?v=20261212-locales"></script>
 <style>
 .beer-cover-slides{position:relative}.beer-cover-slides [hidden]{display:none!important}
 .beer-welcome{position:relative;min-height:720px;display:grid;grid-template-columns:1fr .94fr;gap:clamp(25px,4vw,70px);align-items:center;padding:52px clamp(62px,9vw,140px);background:radial-gradient(ellipse at 82% 52%,#52362b,#251b18 47%,#151111 82%);color:#f7eade}
@@ -210,6 +210,12 @@ a.btn.dark.booking-cta{color:#211b16;font-weight:700}
 @media(max-width:600px){.cover-language select{font-size:16px}.cover-language{margin-top:14px}}
 @media(max-height:540px){#coverCard .cm-mark{width:61px;height:61px;font-size:28px;margin-bottom:12px}#coverCard .cover-rule{margin:13px auto}#coverCard .cover-language{margin-top:10px}#coverCard .cover-tap{margin-top:10px}}
 </style>
+<style>
+html:not([lang="vi"]) .service-quote,html:not([lang="vi"]) .contact-links .btn{overflow-wrap:anywhere;text-align:center}
+html:not([lang="vi"]) .nav .links{flex-wrap:wrap;justify-content:center}
+html:not([lang="vi"]) .beer-welcome-copy,html:not([lang="vi"]) .bc-book{overflow-wrap:anywhere}
+</style>
+<script src="./beerhair-locale.js?v=20261212" defer></script>
 </head>
 <body>
 <div class="intro-cover" id="introCover" role="dialog" aria-label="Mở trang AnhbeerDesign"><div class="cover-wrap"><div class="cover-kicker">A personal hair story</div><div class="cover-card" id="coverCard"><div class="cm-mark">CM</div><div class="cover-name">AnhbeerDesign</div><div class="cover-sub">HAIR BY ANH BEER</div><div class="cover-rule"></div><div class="cover-invite">A little world of hair & style</div><label class="cover-language" for="coverLanguage"><span>Ngôn ngữ / Language</span><select id="coverLanguage"><option value="auto">Tự nhận diện / Auto</option><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option></select></label><button class="cover-tap" id="openCover" type="button">Chạm để mở</button><div class="cover-hint">Mở trang · Bật nhạc nền</div></div></div></div>
@@ -419,7 +425,7 @@ toggle.addEventListener('click',()=>{
 });
 </script><script>window.HIKARI_CHAT_API_URL="https://hikari-hair-studio-2.vercel.app/api/chat";</script>
 <style>.service-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.service-quote{cursor:pointer;background:transparent;color:var(--ink);padding:8px 9px}.service-quote:hover{background:var(--rust)}#booking button[data-beer-book]{cursor:pointer}[data-beer-book][hidden],[data-beer-price][hidden]{display:none!important}</style>
-<script src="./chat-booking.js?v=20261212-flow" defer></script>
+<script src="./chat-booking.js?v=20261212-locales" defer></script>
 <script>(()=>{
  const picker=document.getElementById('coverLanguage'), open=document.getElementById('openCover');
  const hint=document.querySelector('#coverCard .cover-hint');if(!picker||!open||!hint)return;
@@ -435,7 +441,7 @@ toggle.addEventListener('click',()=>{
  });
  window.addEventListener('beerhair:language-change',event=>{const key=event.detail;if(picker.isConnected&&valid(key)&&picker.value!==key)paint(key);});
 })();</script>
-<script src="./chat-widget.js?v=20261212-entry-language" defer></script>\n
+<script src="./chat-widget.js?v=20261212-locales" defer></script>\n
 <script>
 (() => {
  const root=document.getElementById('feedback');

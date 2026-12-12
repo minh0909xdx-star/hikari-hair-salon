@@ -124,7 +124,7 @@
     record=null;form.hidden=false;review.hidden=true;status.textContent='';name.focus();scroll();
    });
    abandon.addEventListener('click',()=>{
-    if(inFlight||submittedUnknown&&!window.confirm('Chưa rõ lịch đã được lưu chưa. Quay lại chat có thể làm mất mã kiểm tra. Bạn muốn thoát?'))return;
+    if(inFlight||submittedUnknown&&!window.confirm(window.BeerhairLocale?.translate('Chưa rõ lịch đã được lưu chưa. Quay lại chat có thể làm mất mã kiểm tra. Bạn muốn thoát?')||'Chưa rõ lịch đã được lưu chưa. Quay lại chat có thể làm mất mã kiểm tra. Bạn muốn thoát?'))return;
     unlock();composeFields[0]?.focus();
    });
    confirm.addEventListener('click',async()=>{
@@ -135,14 +135,14 @@
      const r=await fetch(ENDPOINT+'?op=booking',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:ctrl.signal,body:JSON.stringify(record)});
      const body=await r.json().catch(()=>null);
      if(!r.ok||body?.ok!==true||typeof body.id!=='string'){
-      if(r.status===422){links.hidden=false;status.textContent=body?.error||'Hẹn ngoài giờ, bạn liên hệ tiệm trực tiếp nhé.';return;}
+      if(r.status===422){links.hidden=false;status.textContent=((window.BeerhairLocale?.language||'vi')==='vi'?body?.error:null)||'Hẹn ngoài giờ, bạn liên hệ tiệm trực tiếp nhé.';return;}
       submittedUnknown=r.status>=500||r.ok||r.status===409;
       status.textContent=submittedUnknown?'Chưa xác nhận được kết quả. Bấm Gửi lại cùng yêu cầu để tránh tạo lịch trùng.':(r.status===429?'Bạn thử lại sau ít phút nhé.':'Chưa gửi được lịch. Hãy kiểm tra lại thông tin hoặc liên hệ tiệm.');
       confirm.textContent='Gửi lại cùng yêu cầu';
       return;
      }
      const id=body.id;
-     const when=record.day.split('-').reverse().join('/')+' lúc '+record.time;
+     const when=record.day.split('-').reverse().join('/')+' · '+record.time;
      record=null;unlock();
      add('Beerhair đã nhận lịch của bạn vào '+when+'. Mã lịch: '+id+'. Nếu cần điều chỉnh, liên hệ tiệm qua Zalo hoặc hotline nhé.','bot');
      const message=messages.lastElementChild;if(message){message.tabIndex=-1;message.focus();}
